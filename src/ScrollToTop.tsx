@@ -1,6 +1,6 @@
 import { Children, type ReactElement, type ReactNode } from 'react';
 
-import useScrollToTop from '../useScrollToTop';
+import useScrollToTop from './useScrollToTop';
 
 type Props = Readonly<{ children?: ReactNode }>;
 

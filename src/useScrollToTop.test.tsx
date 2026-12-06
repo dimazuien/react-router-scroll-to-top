@@ -1,5 +1,6 @@
 import {
   render as rtlRender,
+  renderHook as rtlRenderHook,
   type RenderOptions,
   screen,
 } from '@testing-library/react';
@@ -7,52 +8,38 @@ import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 import { Link, MemoryRouter, Route, Routes, useNavigate } from 'react-router';
 
-import ScrollToTop from '.';
+import useScrollToTop from './useScrollToTop';
 
 const render = (element: ReactElement, options?: RenderOptions) =>
   rtlRender(element, { wrapper: MemoryRouter, ...options });
 
+const renderHook = (hook: typeof useScrollToTop, options?: RenderOptions) =>
+  rtlRenderHook(hook, { wrapper: MemoryRouter, ...options });
+
 const AnotherPage = () => <div>Hello, world!</div>;
 
-describe('ScrollToTop', () => {
+describe('useScrollToTop', () => {
   const user = userEvent.setup();
   const scrollTo = vi.spyOn(window, 'scrollTo');
 
   it('should trigger scrolling to top when the app is rendered', () => {
-    const App = () => (
-      <>
-        <ScrollToTop />
-        <div>Hello, world!</div>
-      </>
-    );
-
-    render(<App />);
+    renderHook(useScrollToTop);
 
     expect(scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0);
-  });
-
-  it('should work if used as a wrapper', () => {
-    const { baseElement } = render(
-      <ScrollToTop>
-        <div>Hello, world!</div>
-      </ScrollToTop>,
-    );
-
-    expect(scrollTo).toHaveBeenCalledExactlyOnceWith(0, 0);
-    expect(baseElement).toContainHTML('<div>Hello, world!</div>');
   });
 
   it('should trigger scrolling to top when redirected after link click', async () => {
     const Page = () => <Link to='/another-page'>Link</Link>;
-    const App = () => (
-      <>
-        <ScrollToTop />
+    const App = () => {
+      useScrollToTop();
+
+      return (
         <Routes>
           <Route path='/' element={<Page />} />
           <Route path='/another-page' element={<AnotherPage />} />
         </Routes>
-      </>
-    );
+      );
+    };
 
     render(<App />);
 
@@ -68,15 +55,16 @@ describe('ScrollToTop', () => {
         Link
       </Link>
     );
-    const App = () => (
-      <>
-        <ScrollToTop />
+    const App = () => {
+      useScrollToTop();
+
+      return (
         <Routes>
           <Route path='/' element={<Page />} />
           <Route path='/another-page' element={<AnotherPage />} />
         </Routes>
-      </>
-    );
+      );
+    };
 
     render(<App />);
 
@@ -100,15 +88,16 @@ describe('ScrollToTop', () => {
         </button>
       );
     };
-    const App = () => (
-      <>
-        <ScrollToTop />
+    const App = () => {
+      useScrollToTop();
+
+      return (
         <Routes>
           <Route path='/' element={<Page />} />
           <Route path='/another-page' element={<AnotherPage />} />
         </Routes>
-      </>
-    );
+      );
+    };
 
     render(<App />);
 
@@ -133,15 +122,16 @@ describe('ScrollToTop', () => {
         </button>
       );
     };
-    const App = () => (
-      <>
-        <ScrollToTop />
+    const App = () => {
+      useScrollToTop();
+
+      return (
         <Routes>
           <Route path='/' element={<Page />} />
           <Route path='/another-page' element={<AnotherPage />} />
         </Routes>
-      </>
-    );
+      );
+    };
 
     render(<App />);
 
