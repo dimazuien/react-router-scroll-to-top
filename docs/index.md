@@ -28,7 +28,7 @@ It works in React Router's declarative mode (`<BrowserRouter>`). With a data rou
 
 From the package you can import:
 
-- a hook that activates scrolling to the top of a page on redirect:
+- a hook that activates scrolling to the top of a page when the location changes:
 
 ```javascript
 import { useScrollToTop } from 'react-router-scroll-to-top';
@@ -52,9 +52,9 @@ const App = () => {
 };
 ```
 
-An important note: don't use this hook in a component with a router (`BrowserRouter`, `MemoryRouter`, etc.).
+Don't use this hook in a component with a router (`BrowserRouter`, `MemoryRouter`, etc.).
 
-- as a component (can be used in a component with a router):
+- as a component (you can use it in a component with a router):
 
 ```jsx
 const App = () => (
@@ -79,7 +79,7 @@ const App = () => (
 
 ## Usage
 
-That's it. The package doesn't demand you to do anything else. Just keep using React Router as before.
+That's it. The package doesn't demand you to do anything else. Keep using React Router as before.
 
 If in some cases you need to disable scrolling to the top of a page, pass `{ scrollToTop: false }` to the state:
 
