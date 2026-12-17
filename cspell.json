@@ -29,6 +29,7 @@
     "readlink",
     "shellcheck",
     "tsdown",
+    "wcag",
     "zuien"
   ]
 }
